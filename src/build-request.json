@@ -1,0 +1,320 @@
+{
+  "kind": "build_request",
+  "title": "KidsPlay Desenhos (Web) — Kids-safe cartoons app with premium gating, favorites, and admin management",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a cohesive, kid-friendly visual theme for “KidsPlay Desenhos” and apply it consistently across all screens: primary colors blue/yellow/red, large rounded buttons, highly visual illustrated icons, and subtle/smooth UI animations appropriate for ages 3–10.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "O aplicativo deve ser voltado para crianças de 3 a 10 anos, com interface segura, intuitiva, colorida e altamente visual.",
+          "Azul, amarelo e vermelho como cores principais",
+          "Botões grandes e arredondados",
+          "Ícones ilustrativos",
+          "Animações suaves"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All main screens share the same color palette (blue/yellow/red) and typography scale optimized for kids.",
+        "Primary actions use large, rounded buttons and clear iconography.",
+        "Animations are subtle (no flashing), with reduced-motion respected if available in the browser."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement app navigation with a bottom tab bar containing exactly three tabs: Home, Favorites, Profile. Tabs must be accessible (large touch targets) and always visible on main app pages.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Barra inferior com 3 abas: Início Favoritos Perfil"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Bottom navigation contains Home, Favorites, Profile only.",
+        "Switching tabs does not lose user session state.",
+        "Active tab is visually highlighted and readable for children."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add Splash Screen experience: show an animated logo and the app name “KidsPlay Desenhos”, then automatically redirect into the app (Home) after a short delay.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "1️⃣ Splash Screen Logo animada Nome do app Redirecionamento automático"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Splash shows an animated logo and the app name.",
+        "App automatically navigates to Home after the splash delay without user interaction."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Build the Home screen: show a dynamic list of cartoons as cards (thumbnail image, title, and a prominent Watch button), a category filter, and a clear visual highlight for Premium-only content.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "2️⃣ Tela Home Lista dinâmica de desenhos (cards com imagem, título e botão assistir) Filtro por categoria Destaque para conteúdos premium"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Cartoons list is loaded from backend data and rendered as cards with thumbnail, title, and Watch button.",
+        "User can filter cartoons by category (including an “All” option).",
+        "Premium-only cartoons are visibly labeled as Premium content on the card."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Build the Player screen: provide an embedded video player, show title and description, include Back and Favorite/Unfavorite actions, and enforce Premium gating rules before playback.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "3️⃣ Tela Player Player de vídeo integrado Título e descrição Interstitial ad antes do vídeo (apenas usuários gratuitos) Botão favoritar Botão voltar",
+          "Se desenho.exclusivoPremium == true E usuario.isPremium == false → Bloquear acesso → Mostrar tela de upgrade"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Player screen displays video, title, and description for the selected cartoon.",
+        "Back returns to the previous screen.",
+        "Favorite toggles the cartoon in the user’s favorites list and persists it.",
+        "If a cartoon is Premium-only and the user is not Premium, playback is blocked and the user is taken to the Premium (upgrade) screen instead."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Build the Premium screen: display benefits (No ads, Exclusive content, Early access), offer Monthly and Yearly plans, and provide an Upgrade call-to-action. Since real in-app purchases are not supported on this platform, implement the flow as a simulated upgrade request (UI + backend flag) suitable for demo/testing.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "4️⃣ Tela Premium Lista de benefícios: Sem anúncios Conteúdo exclusivo Acesso antecipado Planos: Mensal Anual Botão de assinatura",
+          "Implementar sistema de assinatura in-app (Google Play Billing / Apple In-App Purchase)."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Premium screen lists the three benefits and shows two plan options (Monthly/Yearly).",
+        "Upgrade CTA updates the user’s premium status in backend for demo/testing (e.g., toggled via controlled action), and the UI reflects the change immediately.",
+        "Premium-only content becomes accessible once user is Premium."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Build the Profile screen: show current account status (Free or Premium), provide Manage Subscription action (opens Premium screen), and provide Sign out.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "5️⃣ Tela Perfil Exibir status: Gratuito Premium Botão gerenciar assinatura Botão sair"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Profile shows Free or Premium based on backend user record.",
+        "Manage Subscription navigates to Premium screen.",
+        "Sign out ends the session and returns to an unauthenticated state."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Implement authentication using Internet Identity (the only supported auth). Create a user record on first login and persist user data in the backend.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "👤 AUTENTICAÇÃO Login com Google Login com email e senha Armazenar usuário no banco"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can sign in and sign out using Internet Identity.",
+        "On first sign-in, backend creates a user profile record for the principal.",
+        "On subsequent sign-ins, the same user profile is loaded."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Implement backend data models and APIs to manage cartoons and users (including favorites and premium status). Store data in Motoko stable structures (no external database). Fields must mirror the user’s requested schema as closely as possible, adapting only where necessary (e.g., thumbnail stored as URL/path string).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "🗄 BANCO DE DADOS (Firebase) Coleção: desenhos titulo (string) descricao (string) thumbnail (imagem) videoUrl (string) categoria (string) exclusivoPremium (boolean) Coleção: usuarios email (string) nome (string) isPremium (boolean) dataAssinatura (timestamp) favoritos (lista)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend provides CRUD-like methods needed by the UI: list cartoons, get cartoon by id, list categories, get current user profile, update favorites, update premium status (controlled).",
+        "Cartoon record includes: title, description, thumbnail (as string path/URL), videoUrl, category, premiumExclusive (boolean).",
+        "User record includes: displayName (or name), optional email (if not available via II, store empty), isPremium, subscriptionDate, favorites (list of cartoon ids).",
+        "State persists across canister upgrades using stable storage patterns."
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Implement conditional logic across the app: if user is not Premium, show ad placeholders; if user is Premium, hide all ad placeholders; if content is Premium-only and user is not Premium, block access and route to Premium screen.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "⚙️ LÓGICA CONDICIONAL Se usuario.isPremium == false → Mostrar anúncios Se usuario.isPremium == true → Ocultar anúncios Se desenho.exclusivoPremium == true E usuario.isPremium == false → Bloquear acesso → Mostrar tela de upgrade"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Ad placeholders render on Home and before playback only for Free users.",
+        "No ad placeholders appear anywhere for Premium users.",
+        "Premium-only cartoons cannot be played by Free users and always trigger upgrade flow."
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Implement Favorites system: allow favoriting/unfavoriting from Player and show a Favorites tab listing the user’s favorited cartoons with the same card style and watch behavior (including Premium gating).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "🧩 EXTRAS AUTOMÁTICOS Sistema de favoritos",
+          "Sistema de favoritos: favoritar/desfavoritar desenhos e exibir lista em Favoritos"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Favorites tab displays only cartoons the user has favorited.",
+        "Favorites state persists per user and is restored on reload/sign-in.",
+        "Favorites respects Premium gating rules."
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Add an in-app Admin panel (protected by admin-only access) to add, edit, and remove cartoons (title, description, thumbnail path, videoUrl, category, Premium-exclusive flag).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Painel admin para adicionar desenhos"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Only authorized admin principals can access admin routes/actions.",
+        "Admin can create/update/delete cartoons and changes appear on Home without manual data seeding.",
+        "Inputs validate required fields and prevent empty titles/video URLs."
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Implement kids-safety and compliance basics in the UI: no comments, no chat, no collection of sensitive data, and provide a Privacy Policy page accessible from Profile (and/or footer) with clear, child-app-appropriate wording.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "🔒 SEGURANÇA INFANTIL Não permitir comentários Não permitir chat Não coletar dados sensíveis Implementar Política de Privacidade Conformidade com apps infantis"
+        ]
+      },
+      "acceptanceCriteria": [
+        "No UI elements for comments, chat, or messaging exist.",
+        "Privacy Policy page exists and is reachable from Profile.",
+        "Privacy Policy text is in English and describes data handling in a child-safe manner (high level)."
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Add ad UI placeholders (not real ad network integration): a fixed banner placeholder area on Home for Free users and an interstitial-style placeholder before video playback for Free users.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "📢 Google AdMob Usuários Gratuitos: Banner na Home Intersticial antes do vídeo",
+          "Banner de anúncio fixo (somente usuários gratuitos)",
+          "Interstitial ad antes do vídeo (apenas usuários gratuitos)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Home shows a banner placeholder only for Free users.",
+        "Starting playback as a Free user shows an interstitial placeholder (with a skip/continue control) before the player starts.",
+        "Premium users never see banner or interstitial placeholders."
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Generate and include required static visual assets (logo, icons, and a simple splash illustration) and wire them into the UI from frontend/public/assets/generated (do not fetch via backend).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Logo animada",
+          "Ícones ilustrativos"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated assets are stored under frontend/public/assets/generated and referenced directly by the frontend.",
+        "Splash uses the generated logo/illustration.",
+        "Bottom nav uses the generated icons.",
+        "No backend endpoints are used to serve these static assets."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not build a native Android/iOS app; deliver as an Internet Computer web app using React (TypeScript) + Motoko single-canister backend.",
+    "Do not use Firebase/Firestore; persist data in the Motoko canister using stable storage.",
+    "Do not implement Google Sign-In or email/password authentication; use Internet Identity only (immutable hooks must not be edited).",
+    "Do not integrate AdMob, Google Play Billing, or Apple In-App Purchase; implement ads and subscriptions as UI placeholders and a demo premium flag flow only.",
+    "Do not add comments, chat, real-time messaging, push notifications, or external third-party services."
+  ],
+  "nonGoals": [
+    "App Store / Play Store packaging and native mobile deployment.",
+    "Real ad serving, impression tracking, or payment processing.",
+    "Third-party authentication providers beyond Internet Identity.",
+    "Storing or processing sensitive child data (e.g., precise location, phone numbers)."
+  ],
+  "imageRequirements": {
+    "required": [
+      "App logo, friendly cartoon-style badge with a playful TV + pencil motif using blue/yellow/red (kidsplay-logo.dim_512x512.png)",
+      "Splash illustration background with simple clouds/shapes in blue/yellow/red, soft gradients, no text (kidsplay-splash-bg.dim_1170x2532.png)",
+      "Icon set (home, heart/favorites, user/profile) in rounded cartoon style, consistent stroke, blue/yellow/red accents (kidsplay-icons.dim_256x256.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

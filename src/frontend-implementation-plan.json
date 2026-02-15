@@ -1,0 +1,412 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "KidsPlay Desenhos (Web) — Frontend implementation plan",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create and apply a cohesive kid-friendly visual theme (blue/yellow/red, rounded buttons, illustrated icon style, subtle animations with reduced-motion).",
+      "acceptanceCriteria": [
+        "All main screens share the same color palette (blue/yellow/red) and typography scale optimized for kids.",
+        "Primary actions use large, rounded buttons and clear iconography.",
+        "Animations are subtle (no flashing), with reduced-motion respected if available in the browser."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global theme tokens (CSS variables / Tailwind base styles) for KidsPlay Desenhos: blue/yellow/red palette, larger default type scale, rounded control styling, and motion rules that respect prefers-reduced-motion. Use this as the single styling entry point for consistent theming across screens."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme to include KidsPlay brand colors and kid-friendly radii/shadows/animations so components can consistently use the theme across the app."
+        },
+        {
+          "path": "frontend/src/components/kidsplay/KidButton.tsx",
+          "operation": "create",
+          "description": "Create a reusable large, rounded primary/secondary button wrapper for consistent kid-friendly touch targets and visual hierarchy. Use shadcn-ui button primitives where appropriate; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/kidsplay/KidCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable card wrapper for cartoon/favorites cards with kid-friendly spacing, rounded corners, and subtle hover/tap animations. Use shadcn-ui card primitives where appropriate; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement bottom tab navigation with exactly three tabs (Home, Favorites, Profile) that stays visible on main pages and is accessible.",
+      "acceptanceCriteria": [
+        "Bottom navigation contains Home, Favorites, Profile only.",
+        "Switching tabs does not lose user session state.",
+        "Active tab is visually highlighted and readable for children."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the app-level router/layout composition that defines the main tab layout (Home/Favorites/Profile) and ensures the bottom tab bar stays visible on those main pages."
+        },
+        {
+          "path": "frontend/src/components/navigation/BottomTabBar.tsx",
+          "operation": "create",
+          "description": "Implement an accessible bottom tab bar with exactly three tabs (Home, Favorites, Profile), large touch targets, clear active-state styling, and icon support. Wire in generated icons from frontend/public/assets/generated/kidsplay-icons.dim_256x256.png. Use shadcn-ui primitives if helpful; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/routes/AppShell.tsx",
+          "operation": "create",
+          "description": "Create a shared layout route component that renders the BottomTabBar and an outlet for Home/Favorites/Profile so tabs remain visible and navigation preserves session/react-query cache state."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Add a Splash Screen with animated logo + app name and auto-redirect to Home after a short delay.",
+      "acceptanceCriteria": [
+        "Splash shows an animated logo and the app name.",
+        "App automatically navigates to Home after the splash delay without user interaction."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/routes/SplashScreen.tsx",
+          "operation": "create",
+          "description": "Create Splash screen route that displays KidsPlay branding (logo + name) with subtle animation and redirects to Home after a short delay, respecting reduced-motion preferences. Reference frontend/public/assets/generated/kidsplay-logo.dim_512x512.png and frontend/public/assets/generated/kidsplay-splash-bg.dim_1170x2532.png."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire SplashScreen as the initial route and ensure it redirects into the tabbed app (Home) automatically after the delay."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Build Home screen with backend-driven cartoon cards, category filter, and Premium-only labeling.",
+      "acceptanceCriteria": [
+        "Cartoons list is loaded from backend data and rendered as cards with thumbnail, title, and Watch button.",
+        "User can filter cartoons by category (including an “All” option).",
+        "Premium-only cartoons are visibly labeled as Premium content on the card."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useCartoons.ts",
+          "operation": "create",
+          "description": "Create react-query hooks that load the cartoons list from the backend actor and derive available categories client-side for filtering, with loading/error states suitable for a kids app (simple and friendly)."
+        },
+        {
+          "path": "frontend/src/routes/HomeScreen.tsx",
+          "operation": "create",
+          "description": "Implement Home screen UI: category filter (including All), cartoon list rendered as cards (thumbnail, title, prominent Watch button), and a visible Premium label for premium-only items. Use KidCard/KidButton for consistent styling; use shadcn-ui components for filter controls if appropriate; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/cartoons/CartoonCard.tsx",
+          "operation": "create",
+          "description": "Create a CartoonCard component that renders thumbnailPath, title, Premium badge (when premium-only), and Watch action. Use shadcn-ui badge/card primitives if appropriate; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register HomeScreen within the main tab layout routing and ensure Watch navigates to the Player screen for the selected cartoon."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Build Player screen with embedded video, metadata, back, favorite toggle, and Premium gating before playback.",
+      "acceptanceCriteria": [
+        "Player screen displays video, title, and description for the selected cartoon.",
+        "Back returns to the previous screen.",
+        "Favorite toggles the cartoon in the user’s favorites list and persists it.",
+        "If a cartoon is Premium-only and the user is not Premium, playback is blocked and the user is taken to the Premium (upgrade) screen instead."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useCartoon.ts",
+          "operation": "create",
+          "description": "Create a hook to load a single cartoon by id from the backend actor and expose loading/error states."
+        },
+        {
+          "path": "frontend/src/hooks/useFavorites.ts",
+          "operation": "create",
+          "description": "Create hooks to favorite/unfavorite cartoons via backend actor and to refresh any cached favorites/cartoon lists so UI stays in sync after toggling."
+        },
+        {
+          "path": "frontend/src/routes/PlayerScreen.tsx",
+          "operation": "create",
+          "description": "Implement Player screen: show title/description, embedded video player using the cartoon videoUrl, Back action, and Favorite/Unfavorite toggle. Enforce premium gating: if content is premium-only and the current user is not premium, block playback and navigate to Premium screen instead. Use shadcn-ui buttons/dialog primitives if needed; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire PlayerScreen into routing (navigable from Home/Favorites) and ensure back navigation returns to previous route."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Build Premium screen with benefits, Monthly/Yearly plans, and simulated upgrade flow that updates UI immediately.",
+      "acceptanceCriteria": [
+        "Premium screen lists the three benefits and shows two plan options (Monthly/Yearly).",
+        "Upgrade CTA updates the user’s premium status in backend for demo/testing (e.g., toggled via controlled action), and the UI reflects the change immediately.",
+        "Premium-only content becomes accessible once user is Premium."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/usePremium.ts",
+          "operation": "create",
+          "description": "Create hooks/mutations that call backend upgrade/downgrade functions and update/invalidate cached profile queries so premium status changes reflect immediately across the UI."
+        },
+        {
+          "path": "frontend/src/routes/PremiumScreen.tsx",
+          "operation": "create",
+          "description": "Implement Premium screen: benefits list (No ads, Exclusive content, Early access), plan selection (Monthly/Yearly), and Upgrade CTA that triggers the simulated backend upgrade. Reflect current status and show success state. Use shadcn-ui cards/radio-group/buttons if appropriate; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire PremiumScreen into routing so it can be reached from Profile and from premium gating redirects."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Build Profile screen showing Free/Premium status, manage subscription navigation, and sign out.",
+      "acceptanceCriteria": [
+        "Profile shows Free or Premium based on backend user record.",
+        "Manage Subscription navigates to Premium screen.",
+        "Sign out ends the session and returns to an unauthenticated state."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useProfile.ts",
+          "operation": "create",
+          "description": "Create hooks to fetch the current user profile from backend and provide profile creation/update helpers for first-time users."
+        },
+        {
+          "path": "frontend/src/routes/ProfileScreen.tsx",
+          "operation": "create",
+          "description": "Implement Profile screen UI: show current status (Free/Premium), Manage Subscription button (navigates to Premium screen), and Sign out that uses the Internet Identity hook and clears react-query cache (per authorization component guidance). Use shadcn-ui components as appropriate; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/profile/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Create a first-login modal to ask for the child-safe display name (no sensitive data). Persist via backend profile creation/update. Use shadcn-ui dialog/input components as appropriate; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire ProfileScreen into the tab layout and ensure the ProfileSetupModal is shown only when authenticated and the backend profile is missing (avoid flashing per authorization component guidance)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Implement Internet Identity authentication flow and ensure user profile is created/loaded on login.",
+      "acceptanceCriteria": [
+        "Users can sign in and sign out using Internet Identity.",
+        "On first sign-in, backend creates a user profile record for the principal.",
+        "On subsequent sign-ins, the same user profile is loaded."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/auth/AuthGate.tsx",
+          "operation": "create",
+          "description": "Create an AuthGate that requires Internet Identity sign-in before showing any application data. When unauthenticated, show a kid-friendly sign-in screen. Follow the authorization component guidance for authentication and data gating; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create a Login/Logout button using the existing Internet Identity hook, and clear react-query cached data on logout as required by the authorization component guidance; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap the routed application UI with AuthGate so that cartoons/favorites/profile data are not visible before login. Ensure first-time login triggers ProfileSetupModal and saving the profile name."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Apply conditional app logic: show ad placeholders only for Free users; hide ads for Premium; block Premium-only playback for Free users and route to Premium.",
+      "acceptanceCriteria": [
+        "Ad placeholders render on Home and before playback only for Free users.",
+        "No ad placeholders appear anywhere for Premium users.",
+        "Premium-only cartoons cannot be played by Free users and always trigger upgrade flow."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ads/AdBannerPlaceholder.tsx",
+          "operation": "create",
+          "description": "Create a fixed banner-style ad placeholder component for Home that is only rendered for Free users (based on current profile)."
+        },
+        {
+          "path": "frontend/src/components/ads/AdInterstitialPlaceholder.tsx",
+          "operation": "create",
+          "description": "Create an interstitial-style ad placeholder component for pre-playback flow for Free users, with a clear skip/continue control and subtle, non-flashing animation that respects reduced-motion."
+        },
+        {
+          "path": "frontend/src/routes/HomeScreen.tsx",
+          "operation": "modify",
+          "description": "Render AdBannerPlaceholder on Home only when the current user is Free, and ensure it is not shown for Premium users."
+        },
+        {
+          "path": "frontend/src/routes/PlayerScreen.tsx",
+          "operation": "modify",
+          "description": "Before playback for Free users, show AdInterstitialPlaceholder then allow playback to start; ensure Premium users never see it. Also ensure Premium gating for premium-only content routes to Premium screen before showing interstitial or player."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Implement Favorites: toggle favorite in Player and show Favorites tab listing favorited cartoons with shared card style and gating.",
+      "acceptanceCriteria": [
+        "Favorites tab displays only cartoons the user has favorited.",
+        "Favorites state persists per user and is restored on reload/sign-in.",
+        "Favorites respects Premium gating rules."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/routes/FavoritesScreen.tsx",
+          "operation": "create",
+          "description": "Implement Favorites tab screen that loads the user’s favorited cartoons from backend and renders them using the same CartoonCard style and Watch behavior (including premium gating)."
+        },
+        {
+          "path": "frontend/src/routes/PlayerScreen.tsx",
+          "operation": "modify",
+          "description": "Connect Favorite/Unfavorite actions to backend mutations and ensure FavoritesScreen updates (invalidate/refetch favorites queries) so persistence and restore-on-reload work."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire FavoritesScreen into the bottom tab routing as the Favorites tab (one of exactly three tabs)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Add admin-only Admin panel UI for creating/editing/removing cartoons with validation and protected access.",
+      "acceptanceCriteria": [
+        "Only authorized admin principals can access admin routes/actions.",
+        "Admin can create/update/delete cartoons and changes appear on Home without manual data seeding.",
+        "Inputs validate required fields and prevent empty titles/video URLs."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/admin/AdminGuard.tsx",
+          "operation": "create",
+          "description": "Create an AdminGuard that checks admin status via backend (e.g., isCallerAdmin/getCallerUserRole) and blocks non-admins with a friendly Access Denied screen. Follow the authorization component guidance for role-based UI access; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/routes/admin/AdminPanel.tsx",
+          "operation": "create",
+          "description": "Create Admin panel route that lists cartoons and provides add/edit/remove actions by calling backend functions. Include validation for required fields (title, videoUrl) and show clear errors without exposing technical details. Use shadcn-ui form/dialog/table primitives as appropriate; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/routes/admin/CartoonFormDialog.tsx",
+          "operation": "create",
+          "description": "Create an add/edit cartoon form dialog used by AdminPanel, including fields: title, description, thumbnailPath, videoUrl, category, premium-exclusive flag, and client-side validation. Use shadcn-ui dialog/form controls; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the AdminPanel route into the router (not as a bottom tab). Protect it with AdminGuard and ensure successful changes refresh Home/Favorites lists via react-query invalidation."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Implement kids-safety UI constraints and add an English Privacy Policy page reachable from Profile.",
+      "acceptanceCriteria": [
+        "No UI elements for comments, chat, or messaging exist.",
+        "Privacy Policy page exists and is reachable from Profile.",
+        "Privacy Policy text is in English and describes data handling in a child-safe manner (high level)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/routes/PrivacyPolicyScreen.tsx",
+          "operation": "create",
+          "description": "Create an English Privacy Policy page with child-app-appropriate, high-level wording (no sensitive data collection; no chat/comments; minimal account/profile data; demo premium flag)."
+        },
+        {
+          "path": "frontend/src/routes/ProfileScreen.tsx",
+          "operation": "modify",
+          "description": "Add a clear navigation link/button from Profile to the Privacy Policy page."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register the Privacy Policy route so it is reachable from Profile."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Add ad UI placeholders (banner on Home and interstitial before playback) for Free users only.",
+      "acceptanceCriteria": [
+        "Home shows a banner placeholder only for Free users.",
+        "Starting playback as a Free user shows an interstitial placeholder (with a skip/continue control) before the player starts.",
+        "Premium users never see banner or interstitial placeholders."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ads/AdBannerPlaceholder.tsx",
+          "operation": "modify",
+          "description": "Ensure the banner placeholder has a fixed reserved area suitable for kids UI (no flashing), and that it is easy to ignore and does not obscure navigation."
+        },
+        {
+          "path": "frontend/src/components/ads/AdInterstitialPlaceholder.tsx",
+          "operation": "modify",
+          "description": "Ensure the interstitial placeholder supports a clear skip/continue control and that reduced-motion is respected for any transitions."
+        },
+        {
+          "path": "frontend/src/routes/HomeScreen.tsx",
+          "operation": "modify",
+          "description": "Ensure banner placeholder rendering exactly matches Free-vs-Premium conditional logic and is positioned consistently within the Home layout."
+        },
+        {
+          "path": "frontend/src/routes/PlayerScreen.tsx",
+          "operation": "modify",
+          "description": "Ensure interstitial placeholder is shown only for Free users and only as a pre-playback step, and never shown for Premium users."
+        }
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "summary": "Include required static generated assets under frontend/public/assets/generated and wire them into Splash and bottom nav.",
+      "acceptanceCriteria": [
+        "Generated assets are stored under frontend/public/assets/generated and referenced directly by the frontend.",
+        "Splash uses the generated logo/illustration.",
+        "Bottom nav uses the generated icons.",
+        "No backend endpoints are used to serve these static assets."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/kidsplay-logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated app logo asset at this exact path so the frontend can reference it directly (static public asset)."
+        },
+        {
+          "path": "frontend/public/assets/generated/kidsplay-splash-bg.dim_1170x2532.png",
+          "operation": "create",
+          "description": "Add the generated splash background illustration at this exact path so the frontend can reference it directly (static public asset)."
+        },
+        {
+          "path": "frontend/public/assets/generated/kidsplay-icons.dim_256x256.png",
+          "operation": "create",
+          "description": "Add the generated icon set sprite/image at this exact path so the frontend can reference it directly (static public asset)."
+        },
+        {
+          "path": "frontend/src/routes/SplashScreen.tsx",
+          "operation": "modify",
+          "description": "Wire SplashScreen visuals to reference frontend/public/assets/generated/kidsplay-logo.dim_512x512.png and frontend/public/assets/generated/kidsplay-splash-bg.dim_1170x2532.png directly (no backend involvement)."
+        },
+        {
+          "path": "frontend/src/components/navigation/BottomTabBar.tsx",
+          "operation": "modify",
+          "description": "Wire bottom tab icons to reference frontend/public/assets/generated/kidsplay-icons.dim_256x256.png directly (no backend involvement)."
+        }
+      ]
+    }
+  ]
+}

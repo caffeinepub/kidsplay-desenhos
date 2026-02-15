@@ -1,0 +1,296 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-cohesive-kid-friendly-visual-theme-for-kidsplay-desenhos-and-apply-it-consistently-across-all-screens-primary-colors-blue-yellow-red-large-rounded-buttons-highly-visual-illustrated-icons-and-subtle-smooth-ui-animations-appropriate-for-ages-3-10",
+      "featureTitle": "Create a cohesive, kid-friendly visual theme for “KidsPlay Desenhos” and apply it consistently across all screens: primary colors blue/yellow/red, large rounded buttons, highly visual illustrated icons, and subtle/smooth UI animations appropriate for ages 3–10.",
+      "files": [
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-app-navigation-with-a-bottom-tab-bar-containing-exactly-three-tabs-home-favorites-profile-tabs-must-be-accessible-large-touch-targets-and-always-visible-on-main-app-pages",
+      "featureTitle": "Implement app navigation with a bottom tab bar containing exactly three tabs: Home, Favorites, Profile. Tabs must be accessible (large touch targets) and always visible on main app pages.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/navigation/BottomTabBar.tsx",
+        "frontend/src/routes/AppShell.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-splash-screen-experience-show-an-animated-logo-and-the-app-name-kidsplay-desenhos-then-automatically-redirect-into-the-app-home-after-a-short-delay",
+      "featureTitle": "Add Splash Screen experience: show an animated logo and the app name “KidsPlay Desenhos”, then automatically redirect into the app (Home) after a short delay.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/routes/SplashScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-the-home-screen-show-a-dynamic-list-of-cartoons-as-cards-thumbnail-image-title-and-a-prominent-watch-button-a-category-filter-and-a-clear-visual-highlight-for-premium-only-content",
+      "featureTitle": "Build the Home screen: show a dynamic list of cartoons as cards (thumbnail image, title, and a prominent Watch button), a category filter, and a clear visual highlight for Premium-only content.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/cartoons/CartoonCard.tsx",
+        "frontend/src/routes/HomeScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-the-player-screen-provide-an-embedded-video-player-show-title-and-description-include-back-and-favorite-unfavorite-actions-and-enforce-premium-gating-rules-before-playback",
+      "featureTitle": "Build the Player screen: provide an embedded video player, show title and description, include Back and Favorite/Unfavorite actions, and enforce Premium gating rules before playback.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/routes/PlayerScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-the-premium-screen-display-benefits-no-ads-exclusive-content-early-access-offer-monthly-and-yearly-plans-and-provide-an-upgrade-call-to-action-since-real-in-app-purchases-are-not-supported-on-this-platform-implement-the-flow-as-a-simulated-upgrade-request-ui-backend-flag-suitable-for-demo-testing",
+      "featureTitle": "Build the Premium screen: display benefits (No ads, Exclusive content, Early access), offer Monthly and Yearly plans, and provide an Upgrade call-to-action. Since real in-app purchases are not supported on this platform, implement the flow as a simulated upgrade request (UI + backend flag) suitable for demo/testing.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/routes/PremiumScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-the-profile-screen-show-current-account-status-free-or-premium-provide-manage-subscription-action-opens-premium-screen-and-provide-sign-out",
+      "featureTitle": "Build the Profile screen: show current account status (Free or Premium), provide Manage Subscription action (opens Premium screen), and provide Sign out.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/profile/ProfileSetupModal.tsx",
+        "frontend/src/routes/ProfileScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-authentication-using-internet-identity-the-only-supported-auth-create-a-user-record-on-first-login-and-persist-user-data-in-the-backend",
+      "featureTitle": "Implement authentication using Internet Identity (the only supported auth). Create a user record on first login and persist user data in the backend.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/auth/AuthGate.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-conditional-logic-across-the-app-if-user-is-not-premium-show-ad-placeholders-if-user-is-premium-hide-all-ad-placeholders-if-content-is-premium-only-and-user-is-not-premium-block-access-and-route-to-premium-screen",
+      "featureTitle": "Implement conditional logic across the app: if user is not Premium, show ad placeholders; if user is Premium, hide all ad placeholders; if content is Premium-only and user is not Premium, block access and route to Premium screen.",
+      "files": [
+        "frontend/src/components/ads/AdBannerPlaceholder.tsx",
+        "frontend/src/components/ads/AdInterstitialPlaceholder.tsx",
+        "frontend/src/routes/HomeScreen.tsx",
+        "frontend/src/routes/PlayerScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-favorites-system-allow-favoriting-unfavoriting-from-player-and-show-a-favorites-tab-listing-the-user-s-favorited-cartoons-with-the-same-card-style-and-watch-behavior-including-premium-gating",
+      "featureTitle": "Implement Favorites system: allow favoriting/unfavoriting from Player and show a Favorites tab listing the user’s favorited cartoons with the same card style and watch behavior (including Premium gating).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/routes/FavoritesScreen.tsx",
+        "frontend/src/routes/PlayerScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-an-in-app-admin-panel-protected-by-admin-only-access-to-add-edit-and-remove-cartoons-title-description-thumbnail-path-videourl-category-premium-exclusive-flag",
+      "featureTitle": "Add an in-app Admin panel (protected by admin-only access) to add, edit, and remove cartoons (title, description, thumbnail path, videoUrl, category, Premium-exclusive flag).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/admin/AdminGuard.tsx",
+        "frontend/src/routes/admin/AdminPanel.tsx",
+        "frontend/src/routes/admin/CartoonFormDialog.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-kids-safety-and-compliance-basics-in-the-ui-no-comments-no-chat-no-collection-of-sensitive-data-and-provide-a-privacy-policy-page-accessible-from-profile-and-or-footer-with-clear-child-app-appropriate-wording",
+      "featureTitle": "Implement kids-safety and compliance basics in the UI: no comments, no chat, no collection of sensitive data, and provide a Privacy Policy page accessible from Profile (and/or footer) with clear, child-app-appropriate wording.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/routes/PrivacyPolicyScreen.tsx",
+        "frontend/src/routes/ProfileScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-ad-ui-placeholders-not-real-ad-network-integration-a-fixed-banner-placeholder-area-on-home-for-free-users-and-an-interstitial-style-placeholder-before-video-playback-for-free-users",
+      "featureTitle": "Add ad UI placeholders (not real ad network integration): a fixed banner placeholder area on Home for Free users and an interstitial-style placeholder before video playback for Free users.",
+      "files": [
+        "frontend/src/components/ads/AdBannerPlaceholder.tsx",
+        "frontend/src/components/ads/AdInterstitialPlaceholder.tsx",
+        "frontend/src/routes/HomeScreen.tsx",
+        "frontend/src/routes/PlayerScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-generate-and-include-required-static-visual-assets-logo-icons-and-a-simple-splash-illustration-and-wire-them-into-the-ui-from-frontend-public-assets-generated-do-not-fetch-via-backend",
+      "featureTitle": "Generate and include required static visual assets (logo, icons, and a simple splash illustration) and wire them into the UI from frontend/public/assets/generated (do not fetch via backend).",
+      "files": [
+        "frontend/src/components/navigation/BottomTabBar.tsx",
+        "frontend/src/routes/SplashScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-15"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

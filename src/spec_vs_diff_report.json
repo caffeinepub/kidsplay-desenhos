@@ -1,0 +1,74 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-15T02:52:09.160Z",
+  "summary": "Diff adds a Motoko backend with profiles, cartoons, favorites, premium upgrade methods, plus a React app with TanStack Router routes, AuthGate using Internet Identity, Home/Favorites/Player screens, ad placeholders, and an admin guard/panel UI. Several spec items are either not evidenced (due to truncation/omitted files) or show clear mismatches (notably stable storage and required generated icon usage).",
+  "missing_requirements": [
+    {
+      "id": "REQ-9",
+      "requirement": "Persist backend state across canister upgrades using Motoko stable storage patterns; user/cartoon fields should mirror requested schema (user: displayName/name, optional email, isPremium, subscriptionDate, favorites list).",
+      "reason": "backend/main.mo shows in-memory `Map`/`Set` and `var nextCartoonId` with no visible `stable` vars, `preupgrade/postupgrade`, or other stable storage pattern. The `Profile` type shown only includes `name` and `isPremium`, with no evidence of email, subscriptionDate, or favorites list stored on the user record.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "requirement": "Bottom nav uses the generated icons from frontend/public/assets/generated (home, heart/favorites, user/profile) and references them directly (no backend serving).",
+      "reason": "BottomTabBar uses `lucide-react` icons (Home/Heart/User) rather than referencing generated static assets. The diff provides no evidence of nav icons being loaded from `/assets/generated/...`.",
+      "evidence": [
+        "frontend/src/components/navigation/BottomTabBar.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Admin access-control secret initialization via URL parameter `caffeineAdminToken` and calling `_initializeAccessControlWithSecret` on the actor.",
+      "reason": "BuildRequest asks for an admin-only panel protected by authorized principals, but does not request a URL-secret-based admin bootstrap/token mechanism.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts"
+      ]
+    },
+    {
+      "description": "Dark mode/theming via `next-themes` ThemeProvider.",
+      "reason": "BuildRequest specifies a kid-friendly theme (colors/typography/animations) but does not request system theme switching or dark mode support.",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/admin/AdminGuard.tsx",
+    "frontend/src/components/ads/AdBannerPlaceholder.tsx",
+    "frontend/src/components/ads/AdInterstitialPlaceholder.tsx",
+    "frontend/src/components/auth/AuthGate.tsx",
+    "frontend/src/components/cartoons/CartoonCard.tsx",
+    "frontend/src/components/navigation/BottomTabBar.tsx",
+    "frontend/src/components/profile/ProfileSetupModal.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/routes/AppShell.tsx",
+    "frontend/src/routes/FavoritesScreen.tsx",
+    "frontend/src/routes/HomeScreen.tsx",
+    "frontend/src/routes/PlayerScreen.tsx",
+    "frontend/src/routes/PremiumScreen.tsx",
+    "frontend/src/routes/PrivacyPolicyScreen.tsx",
+    "frontend/src/routes/ProfileScreen.tsx",
+    "frontend/src/routes/SplashScreen.tsx",
+    "frontend/src/routes/admin/AdminPanel.tsx",
+    "frontend/src/routes/admin/CartoonFormDialog.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

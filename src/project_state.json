@@ -1,0 +1,201 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Desenvolver o app mobile cross‑platform (Android e iOS) “KidsPlay Desenhos” para crianças (3–10 anos), com interface infantil segura e altamente visual, catálogo de vídeos com player, favoritos, autenticação (Google e e‑mail), backend no Firebase, monetização via AdMob (gratuito) e assinaturas in‑app (premium) com conteúdos exclusivos e bloqueios condicionais, além de painel admin e preparo para publicação.",
+  "architectural_notes": [
+    "Aplicativo mobile Android/iOS (cross-platform) com arquitetura moderna e código organizado, escalável e pronto para publicação.",
+    "Backend e banco de dados no Firebase (inclui autenticação e armazenamento de dados).",
+    "Monetização híbrida: AdMob para plano gratuito e assinaturas in-app (Google/Apple) para premium, com regras condicionais de acesso e anúncios."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- App logo, friendly cartoon-style badge with a playful TV + pencil motif using blue/yellow/red (kidsplay-logo.dim_512x512.png)\n- Splash illustration background with simple clouds/shapes in blue/yellow/red, soft gradients, no text (kidsplay-splash-bg.dim_1170x2532.png)\n- Icon set (home, heart/favorites, user/profile) in rounded cartoon style, consistent stroke, blue/yellow/red accents (kidsplay-icons.dim_256x256.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-cohesive-kid-friendly-visual-theme-for-kidsplay-desenhos-and-apply-it-consistently-across-all-screens-primary-colors-blue-yellow-red-large-rounded-buttons-highly-visual-illustrated-icons-and-subtle-smooth-ui-animations-appropriate-for-ages-3-10",
+      "title": "Create a cohesive, kid-friendly visual theme for “KidsPlay Desenhos” and apply it consistently across all screens: primary colors blue/yellow/red, large rounded buttons, highly visual illustrated icons, and subtle/smooth UI animations appropriate for ages 3–10.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-app-navigation-with-a-bottom-tab-bar-containing-exactly-three-tabs-home-favorites-profile-tabs-must-be-accessible-large-touch-targets-and-always-visible-on-main-app-pages",
+      "title": "Implement app navigation with a bottom tab bar containing exactly three tabs: Home, Favorites, Profile. Tabs must be accessible (large touch targets) and always visible on main app pages.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-splash-screen-experience-show-an-animated-logo-and-the-app-name-kidsplay-desenhos-then-automatically-redirect-into-the-app-home-after-a-short-delay",
+      "title": "Add Splash Screen experience: show an animated logo and the app name “KidsPlay Desenhos”, then automatically redirect into the app (Home) after a short delay.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-home-screen-show-a-dynamic-list-of-cartoons-as-cards-thumbnail-image-title-and-a-prominent-watch-button-a-category-filter-and-a-clear-visual-highlight-for-premium-only-content",
+      "title": "Build the Home screen: show a dynamic list of cartoons as cards (thumbnail image, title, and a prominent Watch button), a category filter, and a clear visual highlight for Premium-only content.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-player-screen-provide-an-embedded-video-player-show-title-and-description-include-back-and-favorite-unfavorite-actions-and-enforce-premium-gating-rules-before-playback",
+      "title": "Build the Player screen: provide an embedded video player, show title and description, include Back and Favorite/Unfavorite actions, and enforce Premium gating rules before playback.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-premium-screen-display-benefits-no-ads-exclusive-content-early-access-offer-monthly-and-yearly-plans-and-provide-an-upgrade-call-to-action-since-real-in-app-purchases-are-not-supported-on-this-platform-implement-the-flow-as-a-simulated-upgrade-request-ui-backend-flag-suitable-for-demo-testing",
+      "title": "Build the Premium screen: display benefits (No ads, Exclusive content, Early access), offer Monthly and Yearly plans, and provide an Upgrade call-to-action. Since real in-app purchases are not supported on this platform, implement the flow as a simulated upgrade request (UI + backend flag) suitable for demo/testing.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-profile-screen-show-current-account-status-free-or-premium-provide-manage-subscription-action-opens-premium-screen-and-provide-sign-out",
+      "title": "Build the Profile screen: show current account status (Free or Premium), provide Manage Subscription action (opens Premium screen), and provide Sign out.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-authentication-using-internet-identity-the-only-supported-auth-create-a-user-record-on-first-login-and-persist-user-data-in-the-backend",
+      "title": "Implement authentication using Internet Identity (the only supported auth). Create a user record on first login and persist user data in the backend.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-conditional-logic-across-the-app-if-user-is-not-premium-show-ad-placeholders-if-user-is-premium-hide-all-ad-placeholders-if-content-is-premium-only-and-user-is-not-premium-block-access-and-route-to-premium-screen",
+      "title": "Implement conditional logic across the app: if user is not Premium, show ad placeholders; if user is Premium, hide all ad placeholders; if content is Premium-only and user is not Premium, block access and route to Premium screen.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-favorites-system-allow-favoriting-unfavoriting-from-player-and-show-a-favorites-tab-listing-the-user-s-favorited-cartoons-with-the-same-card-style-and-watch-behavior-including-premium-gating",
+      "title": "Implement Favorites system: allow favoriting/unfavoriting from Player and show a Favorites tab listing the user’s favorited cartoons with the same card style and watch behavior (including Premium gating).",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-in-app-admin-panel-protected-by-admin-only-access-to-add-edit-and-remove-cartoons-title-description-thumbnail-path-videourl-category-premium-exclusive-flag",
+      "title": "Add an in-app Admin panel (protected by admin-only access) to add, edit, and remove cartoons (title, description, thumbnail path, videoUrl, category, Premium-exclusive flag).",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-kids-safety-and-compliance-basics-in-the-ui-no-comments-no-chat-no-collection-of-sensitive-data-and-provide-a-privacy-policy-page-accessible-from-profile-and-or-footer-with-clear-child-app-appropriate-wording",
+      "title": "Implement kids-safety and compliance basics in the UI: no comments, no chat, no collection of sensitive data, and provide a Privacy Policy page accessible from Profile (and/or footer) with clear, child-app-appropriate wording.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-ad-ui-placeholders-not-real-ad-network-integration-a-fixed-banner-placeholder-area-on-home-for-free-users-and-an-interstitial-style-placeholder-before-video-playback-for-free-users",
+      "title": "Add ad UI placeholders (not real ad network integration): a fixed banner placeholder area on Home for Free users and an interstitial-style placeholder before video playback for Free users.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-include-required-static-visual-assets-logo-icons-and-a-simple-splash-illustration-and-wire-them-into-the-ui-from-frontend-public-assets-generated-do-not-fetch-via-backend",
+      "title": "Generate and include required static visual assets (logo, icons, and a simple splash illustration) and wire them into the UI from frontend/public/assets/generated (do not fetch via backend).",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Criar app mobile Android/iOS “KidsPlay Desenhos” com navegação por barra inferior (Início, Favoritos, Perfil) e UX infantil (cores azul/amarelo/vermelho, botões grandes, animações suaves).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Implementar telas obrigatórias: Splash animada, Home (lista de desenhos com cards, filtro por categoria, destaque premium, banner ads para grátis), Player (vídeo, título/descrição, favoritar, voltar, interstitial pré‑vídeo para grátis), Premium (benefícios/planos/CTA), Perfil (status, gerenciar assinatura, sair).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Autenticação de usuários: login com Google e com e‑mail/senha, persistindo usuário no banco.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Backend no Firebase com coleções/fields definidos: desenhos (titulo, descricao, thumbnail, videoUrl, categoria, exclusivoPremium) e usuarios (email, nome, isPremium, dataAssinatura, favoritos).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Monetização: integrar Google AdMob (banner Home + interstitial antes do vídeo para usuários gratuitos) e remover anúncios automaticamente para premium.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Assinatura premium in‑app: integração com Google Play Billing e Apple In‑App Purchase (planos mensal e anual) e fluxo de upgrade.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Implementar lógica condicional de acesso: esconder/mostrar anúncios por isPremium e bloquear conteúdos exclusivoPremium para não assinantes com redirecionamento para tela Premium.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Sistema de favoritos: favoritar/desfavoritar desenhos e exibir lista em Favoritos sincronizada com Firebase.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Painel admin para adicionar/gerenciar desenhos (conteúdo) no Firebase.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Segurança infantil e compliance: sem comentários/chat, não coletar dados sensíveis, incluir Política de Privacidade e conformidade para apps infantis; preparo para publicação na Play Store.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-19",
+      "summary": "Implement backend data models and APIs to manage cartoons and users (including favorites and premium status). Store data in Motoko stable structures (no external database). Fields must mirror the user’s requested schema as closely as possible, adapting only where necessary (e.g., thumbnail stored as URL/path string).",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "KidsPlay Desenhos",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

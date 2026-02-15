@@ -1,0 +1,23 @@
+{
+  "frontend/src/index.css": "Global styles with KidsPlay kid-friendly theme (blue/yellow/red OKLCH palette), custom animations (bounce-gentle, wiggle, scale-in) with reduced-motion support, and Nunito font family.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with KidsPlay brand colors, kid-friendly border radii (1.5rem base), custom shadows (kid, kid-lg), and Nunito font family.",
+  "frontend/src/App.tsx": "Main app component with TanStack Router setup, ThemeProvider, route definitions (splash, home, favorites, profile, player, premium, privacy, admin), AuthGate wrapper with AppShellWrapper component for proper React hooks usage, and ProfileSetupModal integration.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations including profile management, cartoons CRUD, favorites, premium upgrade/downgrade, and admin functions with proper cache invalidation.",
+  "frontend/src/routes/SplashScreen.tsx": "Animated splash screen with logo, app name, and auto-redirect to home after 2.5 seconds using generated assets.",
+  "frontend/src/routes/AppShell.tsx": "Layout wrapper for main app tabs (Home, Favorites, Profile) with BottomTabBar and Outlet for nested routes.",
+  "frontend/src/routes/HomeScreen.tsx": "Home screen with category filter, cartoon grid, premium badges, ad banner for free users, and loading states.",
+  "frontend/src/routes/FavoritesScreen.tsx": "Favorites screen displaying user's favorited cartoons with same card style as home and empty state message.",
+  "frontend/src/routes/ProfileScreen.tsx": "Profile screen showing user status (Free/Premium), manage subscription button, privacy policy link, and logout functionality.",
+  "frontend/src/routes/PlayerScreen.tsx": "Video player screen with embedded video, back/favorite buttons, premium gating, and interstitial ad for free users.",
+  "frontend/src/routes/PremiumScreen.tsx": "Premium subscription screen with benefits list, monthly/yearly plan selection, upgrade/downgrade functionality, and current status display.",
+  "frontend/src/routes/PrivacyPolicyScreen.tsx": "English privacy policy page with kid-safe data handling information, safety features, and parental rights.",
+  "frontend/src/components/navigation/BottomTabBar.tsx": "Fixed bottom navigation bar with three tabs (Home, Favorites, Profile) using large touch targets and active state animations.",
+  "frontend/src/components/cartoons/CartoonCard.tsx": "Reusable cartoon card component with thumbnail, title, category badge, premium badge, and watch button.",
+  "frontend/src/components/ads/AdBannerPlaceholder.tsx": "Fixed banner ad placeholder for home screen (free users only) with dashed border and upgrade message.",
+  "frontend/src/components/ads/AdInterstitialPlaceholder.tsx": "Interstitial ad placeholder with 5-second countdown before video playback (free users only).",
+  "frontend/src/components/auth/AuthGate.tsx": "Authentication gate requiring Internet Identity login before showing app content with kid-friendly login screen.",
+  "frontend/src/components/profile/ProfileSetupModal.tsx": "First-time login modal for creating user profile with name input, validation, and showCloseButton set to false to prevent dismissal.",
+  "frontend/src/components/admin/AdminGuard.tsx": "Admin-only access guard checking isCallerAdmin and showing access denied screen for non-admins.",
+  "frontend/src/routes/admin/AdminPanel.tsx": "Admin panel for managing cartoons with table view, add/edit/delete actions, and confirmation dialogs.",
+  "frontend/src/routes/admin/CartoonFormDialog.tsx": "Form dialog for adding/editing cartoons with all fields (title, description, thumbnail, video URL, category, premium flag) and validation."
+}
